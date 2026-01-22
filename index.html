@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Sekai Original Games Version 1.0 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: #f39c12;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.7);
+        }
+        
+        .game-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .game-table th, .game-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .game-table th {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+            font-size: 1.2rem;
+        }
+        
+        .game-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .game-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all 2s ease;
+            box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .game-image:hover {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 25px rgba(243, 156, 18, 0.8);
+            transform: scale(1.05);
+        }
+        
+        .game-title {
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .game-title:hover {
+            color: #5dade2;
+            text-decoration: underline;
+        }
+        
+        .game-description {
+            color: #ecf0f1;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .voice-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .voice-button:hover {
+            background-color: #c0392b;
+        }
+        
+        .voice-button.male {
+            background-color: #3498db;
+        }
+        
+        .voice-button.male:hover {
+            background-color: #2980b9;
+        }
+        
+        .game-link {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .game-link:hover {
+            background-color: #27ae60;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .filter-input {
+            padding: 10px;
+            width: 50%;
+            border-radius: 5px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .filter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .pagination {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .pagination button {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .pagination button:hover {
+            background-color: #e67e22;
+        }
+        
+        .pagination button.active {
+            background-color: #e74c3c;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(243, 156, 18, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(243, 156, 18, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(243, 156, 18, 0.3); }
+        }
+        
+        .glow-animation {
+            animation: glow 2s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>50 Sekai Original Games Version 1.0 2026</h1>
+        
+        <div class="controls">
+            <input type="text" class="filter-input" id="searchInput" placeholder="Maghanap ng laro...">
+        </div>
+        
+        <table class="game-table" id="gameTable">
+            <thead>
+                <tr>
+                    <th> Larawan </th>
+                    <th> Pamagat ng Laro </th>
+                    <th> Deskripsyon </th>
+                    <th> Mga Opsyon </th>
+                </tr>
+            </thead>
+            <tbody id="gameTableBody">
+                <!-- Game entries will be populated by JavaScript -->
+            </tbody>
+        </table>
+        
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Game data with the provided links
+        const games = [
+            {
+                id: 1,
+                title: "Sekai Adventure Quest",
+                description: "Isang epikong adventure game na may mahiwagang mundo at mga challenging quest.",
+                image: "https://picsum.photos/seed/sekai1/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/community/bda28145-dc04-4fb5-82c4-719751c46261?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJiZGEyODE0NS1kYzA0LTRmYjUtODJjNC03MTk3NTFjNDYyNjEifQ.vJxJ5DL8H0Zxhf-JmenXYCVDq_ptcc_PDOuckqh374k&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_bda28145-dc04-4fb5-82c4-719751c46261_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepXFleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 2,
+                title: "Mystic Puzzle Kingdom",
+                description: "Isang puzzle game na may mga mahiwagang elemento at challenging levels.",
+                image: "https://picsum.photos/seed/sekai2/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/de2ef3f8-2763-489d-b01e-c0b6a9b7bc00?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJkZTJlZjNmOC0yNzYzLTQ4OWQtYjAxZS1jMGI2YTliN2JjMDAifQ.XO7kNXFpmOZ35zY-oyGZhPCvOgXtBEyRP2zuh6-6nwI&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_de2ef3f8-2763-489d-b01e-c0b6a9b7bc00_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepalleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA"
+            },
+            {
+                id: 3,
+                title: "Space Battle Arena",
+                description: "Isang action-packed space battle game na may mga epic space fights.",
+                image: "https://picsum.photos/seed/sekai3/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/e0dba16f-1209-4922-949a-7872634c01cc?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJlMGRiYTE2Zi0xMjA5LTQ5MjItOTQ5YS03ODcyNjM0YzAxY2MifQ.cuctEsAVeKULD78S1SNBCd4CH4ky52yasYyw__NOow4&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_e0dba16f-1209-4922-949a-7872634c01cc_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepdZleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 4,
+                title: "Fantasy Heroes Unite",
+                description: "Isang RPG game na may mga fantasy heroes at epic quests.",
+                image: "https://picsum.photos/seed/sekai4/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/a57330c4-40c9-4b39-ba17-bfbc27fdaf3b?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhNTczMzBjNC00MGM5LTRiMzktYmExNy1iZmJjMjdmZGFmM2IifQ.zeCiLvkyJSDgLrctgNGfkwax36tUXbWLWpMGR2odCfE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_a57330c4-40c9-4b39-ba17-bfbc27fdaf3b_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepeZleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 5,
+                title: "Racing Champions 2026",
+                description: "Isang high-speed racing game na may mga modernong kotseng pang-karera.",
+                image: "https://picsum.photos/seed/sekai5/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/8d01cbef-b0c1-4997-9fbd-507c6550920a?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4ZDAxY2JlZi1iMGMxLTQ5OTctOWZiZC01MDdjNjU1MDkyMGEifQ.nIx2_Kq353ZuxLK5oZMFrl_hlmT7sHrLX1u78merkow&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8d01cbef-b0c1-4997-9fbd-507c6550920a_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepgFleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 6,
+                title: "Zombie Survival Zone",
+                description: "Isang survival game kung saan kailangan mong mabuhay sa isang mundo puno ng zombies.",
+                image: "https://picsum.photos/seed/sekai6/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/e9aec9e2-296d-44da-940e-1c423dacc7c7?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJlOWFlYzllMi0yOTZkLTQ0ZGEtOTQwZS0xYzQyM2RhY2M3YzcifQ.vFQAEhsUxJEAev4EtJNkO6OPk_7GcO5Ppcy7Ki_1y1M&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_e9aec9e2-296d-44da-940e-1c423dacc7c7_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezXRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHo8umt7wBhaX3Vz_-8CtWLTzyRN2ZRT53GAF7tAA9BnF6iilTt_AIYT6nhUe_aem_Q9FEF2oPMkFnXhPX57PweA"
+            },
+            {
+                id: 7,
+                title: "Cooking Master Challenge",
+                description: "Isang cooking simulation game na may mga international recipes at cooking challenges.",
+                image: "https://picsum.photos/seed/sekai7/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/28a586e0-891a-4a8d-93d8-2aeabf05d550?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIyOGE1ODZlMC04OTFhLTRhOGQtOTNkOC0yYWVhYmYwNWQ1NTAifQ.rwwFxFUtjTM0LyEUfPjVU6n_QypIyGdEnYgKPv6OSgU&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_28a586e0-891a-4a8d-93d8-2aeabf05d550_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeph9leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 8,
+                title: "Music Rhythm Paradise",
+                description: "Isang music rhythm game na may mga popular songs at challenging beats.",
+                image: "https://picsum.photos/seed/sekai8/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/8575ebfb-18d1-4f4d-92ca-cb64f80be69a?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4NTc1ZWJmYi0xOGQxLTRmNGQtOTJjYS1jYjY0ZjgwYmU2OWEifQ.fLTms3H-q-kjj3Yd-yfz_86SrZdebUSVHeNPEqxVcDw&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8575ebfb-18d1-4f4d-92ca-cb64f80be69a_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepitleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 9,
+                title: "Mystery Detective Files",
+                description: "Isang detective game na may mga intriguing mysteries at puzzle-solving challenges.",
+                image: "https://picsum.photos/seed/sekai9/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/8ec4a541-84f7-473d-9caf-81d28f554f3f?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4ZWM0YTU0MS04NGY3LTQ3M2QtOWNhZi04MWQyOGY1NTRmM2YifQ.au8sRUI1U-3x1cWHBtdpOnJYDmFlkjoO952IIhOq0qU&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8ec4a541-84f7-473d-9caf-81d28f554f3f_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepjdleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA"
+            },
+            {
+                id: 10,
+                title: "Farm Paradise Valley",
+                description: "Isang farming simulation game na may mga crops, animals, at beautiful landscapes.",
+                image: "https://picsum.photos/seed/sekai10/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/d73bd0ef-90e3-440a-a100-c215408738e3?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJkNzNiZDBlZi05MGUzLTQ0MGEtYTEwMC1jMjE1NDA4NzM4ZTMifQ.AEr0P2mPl9qJ8cO1Q__aaMV7MmgJoNqf8Ec9VX_if-8&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_d73bd0ef-90e3-440a-a100-c215408738e3_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeplhleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 11,
+                title: "Dragon Legend Quest",
+                description: "Isang fantasy adventure game na may mga dragons at epic battles.",
+                image: "https://picsum.photos/seed/sekai11/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/1f7b8c66-1b13-4376-91b8-d2acdffeb4c4?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIxZjdiOGM2Ni0xYjEzLTQzNzYtOTFiOC1kMmFjZGZmZWI0YzQifQ.MdLJrR_rGqJ2nxJSsBUVL3im42uJXkKGkQvgefNRf9I&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_1f7b8c66-1b13-4376-91b8-d2acdffeb4c4_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepmRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvCm4Hghq9c0p6B5ukAc4FjS42J3Pi2JW8rQcIp_mXYSeNxLvJJHAjNTDfJN_aem_CAZGKqaz42RY4dJn66UQkA"
+            },
+            {
+                id: 12,
+                title: "Sports Champions League",
+                description: "Isang sports simulation game na may mga different sports at competitive tournaments.",
+                image: "https://picsum.photos/seed/sekai12/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/87b3e1e1-1310-4b4d-894a-48fa2e490e4b?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4N2IzZTFlMS0xMzEwLTRiNGQtODk0YS00OGZhMmU0OTBlNGIifQ.SfRkhh3hcULF4w-zLNEj_CPovcFRRTDDrHQUKeuuGkY&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_87b3e1e1-1310-4b4d-894a-48fa2e490e4b_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepnBleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 13,
+                title: "Ocean Explorer Adventure",
+                description: "Isang underwater exploration game na may mga marine creatures at hidden treasures.",
+                image: "https://picsum.photos/seed/sekai13/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/8f57a364-826a-4776-b896-c5f1c8e83ce9?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4ZjU3YTM2NC04MjZhLTQ3NzYtYjg5Ni1jNWYxYzhlODNjZTkifQ.GPsXrKqMQop_FI9-PSekjFSH_jyyUbXa7Dxwl6Eu0d8&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8f57a364-826a-4776-b896-c5f1c8e83ce9_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepoRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 14,
+                title: "City Builder Tycoon",
+                description: "Isang city-building simulation game na may mga urban planning challenges.",
+                image: "https://picsum.photos/seed/sekai14/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/57a7901a-e898-4fa8-9fd8-5b51a8eed551?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI1N2E3OTAxYS1lODk4LTRmYTgtOWZkOC01YjUxYThlZWQ1NTEifQ.XfgdfbvuhhWVuDRnYkHQZVvWIYeATXeLwPb7mlX2cCw&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_57a7901a-e898-4fa8-9fd8-5b51a8eed551_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezbtleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 15,
+                title: "Word Puzzle Master",
+                description: "Isang word puzzle game na may mga challenging vocabulary at word challenges.",
+                image: "https://picsum.photos/seed/sekai15/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/9df06057-04bd-4c43-91bc-eff0c449d2f3?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI5ZGYwNjA1Ny0wNGJkLTRjNDMtOTFiYy1lZmYwYzQ0OWQyZjMifQ.26jmwPa8lC8pDnM76DRdWO-HMD-TitIeZoqOfpWdLpI&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_9df06057-04bd-4c43-91bc-eff0c449d2f3_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeptRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 16,
+                title: "Card Battle Arena",
+                description: "Isang strategic card battle game na may mga collectible cards at deck building.",
+                image: "https://picsum.photos/seed/sekai16/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/a1b42fda-3fee-4819-a9eb-ec068ed9147b?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhMWI0MmZkYS0zZmVlLTQ4MTktYTllYi1lYzA2OGVkOTE0N2IifQ.wvVvdr3YxcxrP8mTlArzRP-YOeZIi0wmIl7zMIa_kDE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_a1b42fda-3fee-4819-a9eb-ec068ed9147b_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepuVleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvCm4Hghq9c0p6B5ukAc4FjS42J3Pi2JW8rQcIp_mXYSeNxLvJJHAjNTDfJN_aem_CAZGKqaz42RY4dJn66UQkA"
+            },
+            {
+                id: 17,
+                title: "Sky Warriors",
+                description: "Isang aerial combat game na may mga modernong fighter jets at dogfights.",
+                image: "https://picsum.photos/seed/sekai17/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/07cb92f8-0890-470c-aeed-f557a639340d?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIwN2NiOTJmOC0wODkwLTQ3MGMtYWVlZC1mNTU3YTYzOTM0MGQifQ.UKJWdZ1HvGErq_7nuvEZ4vBdhQ_hqZ55Tyad13uxtMQ&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPepv5leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA"
+            },
+            {
+                id: 18,
+                title: "Jungle Safari Adventure",
+                description: "Isang wildlife adventure game na may mga exotic animals at safari challenges.",
+                image: "https://picsum.photos/seed/sekai18/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/afeee77b-177a-488c-9590-6083a40f89a7?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhZmVlZTc3Yi0xNzdhLTQ4OGMtOTU5MC02MDgzYTQwZjg5YTcifQ.oUzdDFYp6FCDU5nqmKK8YXWt3F4iUH_D_g2iRWU46ok&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPepxlleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 19,
+                title: "Tower Defense Heroes",
+                description: "Isang tower defense strategy game na may mga challenging waves at hero upgrades.",
+                image: "https://picsum.photos/seed/sekai19/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/05a25e25-f61a-4616-9387-1187c0073912?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIwNWEyNWUyNS1mNjFhLTQ2MTYtOTM4Ny0xMTg3YzAwNzM5MTIifQ.0pcXc9JuKvjGNK35wzdqHbpnKAtiVH0xEY7RyZaO-LQ&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_05a25e25-f61a-4616-9387-1187c0073912_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepyxleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA"
+            },
+            {
+                id: 20,
+                title: "Garden Paradise",
+                description: "Isang garden simulation game na may mga beautiful flowers at landscaping challenges.",
+                image: "https://picsum.photos/seed/sekai20/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/e2234702-7c91-45ac-bfdd-1daad54aa983?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJlMjIzNDcwMi03YzkxLTQ1YWMtYmZkZC0xZGFhZDU0YWE5ODMifQ.WeL5K3vUWdSOOMKkfgFURTCuF8hizW-2RUQB-Q0jL7c&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPezfJleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHo8umt7wBhaX3Vz_-8CtWLTzyRN2ZRT53GAF7tAA9BnF6iilTt_AIYT6nhUe_aem_Q9FEF2oPMkFnXhPX57PweA"
+            },
+            {
+                id: 21,
+                title: "Robot Battle Arena",
+                description: "Isang mech combat game na may mga customizable robots at epic battles.",
+                image: "https://picsum.photos/seed/sekai21/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/1827b434-a91c-49ba-ba4d-447c10d55da2?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIxODI3YjQzNC1hOTFjLTQ5YmEtYmE0ZC00NDdjMTBkNTVkYTIifQ.6_CtA0BoBnN2vq59UuscFTIBPtYLrX9V6EnUTJ5KeCE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_1827b434-a91c-49ba-ba4d-447c10d55da2_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezglleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 22,
+                title: "Time Travel Adventure",
+                description: "Isang time-travel puzzle game na may mga historical settings at paradox challenges.",
+                image: "https://picsum.photos/seed/sekai22/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/45b417a1-5fac-41e6-80b4-5e0d45b8abb4?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI0NWI0MTdhMS01ZmFjLTQxZTYtODBiNC01ZTBkNDViOGFiYjQifQ.5SZL-jZ9Obp8wgkq2Drv-YM3Nms-_3KwyW_zTF9UGME&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_45b417a1-5fac-41e6-80b4-5e0d45b8abb4_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPep2JleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 23,
+                title: "Mystic Fortune Teller",
+                description: "Isang fortune-telling simulation game na may tarot cards at mystical predictions.",
+                image: "https://picsum.photos/seed/sekai23/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/3d06d0cb-8601-4fd8-a63b-a3d7058743be?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIzZDA2ZDBjYi04NjAxLTRmZDgtYTYzYi1hM2Q3MDU4NzQzYmUifQ.cSkBZEddoUrJLvaZVg6sHPaCad-a69UzvMwBfsnHy4g&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_3d06d0cb-8601-4fd8-a63b-a3d7058743be_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezjdleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 24,
+                title: "Superhero Training Academy",
+                description: "Isang superhero simulation game na may powers training at villain battles.",
+                image: "https://picsum.photos/seed/sekai24/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/910d136f-9d0c-407c-bcca-67438f778c23?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI5MTBkMTM2Zi05ZDBjLTQwN2MtYmNjYS02NzQzOGY3NzhjMjMifQ.yH8xtg_6c2712mfrGqFiBh39Y8918ezBjsPbiyFwhS0&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_910d136f-9d0c-407c-bcca-67438f778c23_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezlhleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 25,
+                title: "Dinosaur Park Tycoon",
+                description: "Isang dinosaur park management game na may prehistoric creatures at park challenges.",
+                image: "https://picsum.photos/seed/sekai25/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/166b1fbc-4811-48b8-8978-ab198226ed38?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIxNjZiMWZiYy00ODExLTQ4YjgtODk3OC1hYjE5ODIyNmVkMzgifQ.I8H_88_XWoXBJk_wAuO967ZRYW6ZL95krk-fOzMg68M&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_166b1fbc-4811-48b8-8978-ab198226ed38_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezoRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 26,
+                title: "Space Colony Builder",
+                description: "Isang space colony simulation game na may planetary exploration at base building.",
+                image: "https://picsum.photos/seed/sekai26/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/8968f7a4-3733-4b36-9c39-fe791e98e085?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4OTY4ZjdhNC0zNzMzLTRiMzYtOWMzOS1mZTc5MWU5OGUwODUifQ.WT3xT0cdYaG_JvQrHgnp02GZkq1hrkuXaOZOBgHQkeY&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8968f7a4-3733-4b36-9c39-fe791e98e085_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezpRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 27,
+                title: "Pirate Treasure Hunt",
+                description: "Isang pirate adventure game na may treasure maps at sea battles.",
+                image: "https://picsum.photos/seed/sekai27/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/community/9523a308-b254-4c9b-88de-a9d72dfb2d62?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI5NTIzYTMwOC1iMjU0LTRjOWItODhkZS1hOWQ3MmRmYjJkNjIifQ.831GnI55wTOwuOduOFgcO5zuQuGqFE1AWEU22mh_GuM&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_9523a308-b254-4c9b-88de-a9d72dfb2d62_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPep7xleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 28,
+                title: "Virtual Pet Paradise",
+                description: "Isang virtual pet simulation game na may cute creatures at pet care challenges.",
+                image: "https://picsum.photos/seed/sekai28/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/856c7932-55e6-4c9a-a5f7-8b07247f49c9?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4NTZjNzkzMi01NWU2LTRjOWEtYTVmNy04YjA3MjQ3ZjQ5YzkifQ.HTwI1Tr1i6IAf8JZ_rmC4iubAm-2QwEfmbK7J26vX7s&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPep9FleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 29,
+                title: "Martial Arts Tournament",
+                description: "Isang fighting game na may mga martial arts styles at tournament battles.",
+                image: "https://picsum.photos/seed/sekai29/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/4f5479bd-43a0-4192-b2d0-12a7160e2169?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI0ZjU0NzliZC00M2EwLTQxOTItYjJkMC0xMmE3MTYwZTIxNjkifQ._k2TFUUXJSN1p0Z8uw5RGuq1rBXpL3nWIjuajVZi1h8&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPezrNleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA"
+            },
+            {
+                id: 30,
+                title: "Archaeologist Adventure",
+                description: "Isang archaeological exploration game na may ancient artifacts at historical mysteries.",
+                image: "https://picsum.photos/seed/sekai30/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/aac0726e-a891-4308-8f22-f55abedfbb15?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhYWMwNzI2ZS1hODkxLTQzMDgtOGYyMi1mNTVhYmVkZmJiMTUifQ.9OMAAcdyZz6KcPTEaMVc0snYAUGem1DXo-mLwrVJcTg&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_aac0726e-a891-4308-8f22-f55abedfbb15_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezs9leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 31,
+                title: "Fashion Designer Studio",
+                description: "Isang fashion design game na may clothing creation at runway challenges.",
+                image: "https://picsum.photos/seed/sekai31/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/4b0d5fac-df04-47f9-bb65-c2c61e6fd498?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI0YjBkNWZhYy1kZjA0LTQ3ZjktYmI2NS1jMmM2MWU2ZmQ0OTgifQ.ICwT4cjvIRWI0yZPDBZrtJ0FxA6qD1n0liA4jP9NcXw&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_4b0d5fac-df04-47f9-bb65-c2c61e6fd498_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeqAZleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 32,
+                title: "Magic School Academy",
+                description: "Isang wizard school simulation game na may spell learning at magical challenges.",
+                image: "https://picsum.photos/seed/sekai32/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/6c7bf4de-5dd1-4435-8ff8-7de24b5951f1?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI2YzdiZjRkZS01ZGQxLTQ0MzUtOGZmOC03ZGUyNGI1OTUxZjEifQ.VcP6mlQV3-z-tSNurbpHXb8negie56gpfDr0xoqQovA&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_6c7bf4de-5dd1-4435-8ff8-7de24b5951f1_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezupleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHo8umt7wBhaX3Vz_-8CtWLTzyRN2ZRT53GAF7tAA9BnF6iilTt_AIYT6nhUe_aem_Q9FEF2oPMkFnXhPX57PweA"
+            },
+            {
+                id: 33,
+                title: "Wildlife Photographer",
+                description: "Isang photography simulation game na may wildlife subjects at photo challenges.",
+                image: "https://picsum.photos/seed/sekai33/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/6c6df976-ae48-4bf9-bd59-9b7abc4978c5?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI2YzZkZjk3Ni1hZTQ4LTRiZjktYmQ1OS05YjdhYmM0OTc4YzUifQ.lXbkjLurWW9GvhhoaCfQtYLrRRGk1Yci8f4odfD1O88&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_6c6df976-ae48-4bf9-bd59-9b7abc4978c5_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezvhleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkWhz2dnAw9PnOfJI0EJDRupUeJqCWCq6FeMhdqVMS-Efk3bh65usdNnPBM-_aem_UbMUe4EDOPeJZSKSe2VOag"
+            },
+            {
+                id: 34,
+                title: "Restaurant Empire",
+                description: "Isang restaurant management game na may menu creation at customer service challenges.",
+                image: "https://picsum.photos/seed/sekai34/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/f5e9ac8c-0853-4324-a259-b5b8a7eaa98c?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJmNWU5YWM4Yy0wODUzLTQzMjQtYTI1OS1iNWI4YTdlYWE5OGMifQ.nLHmUK85g_2otKZsuvVRs1UD2_0bXKYYDmVwWQpcWuc&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPeqD1leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 35,
+                title: "Space Station Manager",
+                description: "Isang space station management game na with crew management at resource challenges.",
+                image: "https://picsum.photos/seed/sekai35/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/3ee37987-4d41-4e2b-9a0c-bd43ad1d36ba?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIzZWUzNzk4Ny00ZDQxLTRlMmItOWEwYy1iZDQzYWQxZDM2YmEifQ.Lfi0lyOyHU8GOS_JZGXkcZpL0bJ7abjl-DU3JDDxI8M&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_3ee37987-4d41-4e2b-9a0c-bd43ad1d36ba_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeqElleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            },
+            {
+                id: 36,
+                title: "Ancient Civilization Builder",
+                description: "Isang historical civilization building game na may ancient cultures at development challenges.",
+                image: "https://picsum.photos/seed/sekai36/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/d5790aad-c35c-495f-ab68-3d87ab8e10e7?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJkNTc5MGFhZC1jMzVjLTQ5NWYtYWI2OC0zZDg3YWI4ZTEwZTcifQ.MWr8-l1Ky4vBev4GJQHUnUtCCNhor1SC_sp-pNaH1kE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_d5790aad-c35c-495f-ab68-3d87ab8e10e7_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezxdleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 37,
+                title: "Underwater City Builder",
+                description: "Isang underwater city building game na may marine architecture at ocean challenges.",
+                image: "https://picsum.photos/seed/sekai37/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/a7bf6805-69d3-4b1b-92d4-8260cc7ec455?fromPage=share&orientation=auto&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPezzBleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 38,
+                title: "Mountain Climbing Adventure",
+                description: "Isang mountaineering simulation game na may peak challenges at survival elements.",
+                image: "https://picsum.photos/seed/sekai38/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/14577b36-a069-413e-9170-4dfcf7e15c42?fromPage=share&orientation=auto&deep_link_value=g3_game_14577b36-a069-413e-9170-4dfcf7e15c42_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPez01leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkWhz2dnAw9PnOfJI0EJDRupUeJqCWCq6FeMhdqVMS-Efk3bh65usdNnPBM-_aem_UbMUe4EDOPeJZSKSe2VOag"
+            },
+            {
+                id: 39,
+                title: "Robot Factory Builder",
+                description: "Isang robot manufacturing game na may assembly line challenges at AI development.",
+                image: "https://picsum.photos/seed/sekai39/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/5a6604cc-a8fa-4798-9ed6-8a8acdcdb3b4?fromPage=share&orientation=auto&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPeqOtleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 40,
+                title: "Desert Oasis Explorer",
+                description: "Isang desert exploration game na may oasis discovery at survival challenges.",
+                image: "https://picsum.photos/seed/sekai40/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/107131f5-c045-4f4c-acec-94d5e8442eab?fromPage=share&orientation=auto&deep_link_value=g3_game_107131f5-c045-4f4c-acec-94d5e8442eab_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPez25leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA"
+            },
+            {
+                id: 41,
+                title: "Fairy Tale Kingdom",
+                description: "Isang fairy tale simulation game na may magical creatures at storybook adventures.",
+                image: "https://picsum.photos/seed/sekai41/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/461c54e2-ae67-4fde-a5b6-2d734ce38021?fromPage=share&orientation=auto&deep_link_value=g3_game_461c54e2-ae67-4fde-a5b6-2d734ce38021_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPeqQ9leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkWhz2dnAw9PnOfJI0EJDRupUeJqCWCq6FeMhdqVMS-Efk3bh65usdNnPBM-_aem_UbMUe4EDOPeJZSKSe2VOag"
+            },
+            {
+                id: 42,
+                title: "Ice Age Survival",
+                description: "Isang prehistoric survival game na may ice age setting at ancient creature challenges.",
+                image: "https://picsum.photos/seed/sekai42/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/519a82bd-0299-4a68-86ec-3fef037dd358?fromPage=share&orientation=auto&deep_link_value=g3_game_519a82bd-0299-4a68-86ec-3fef037dd358_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPez4VleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 43,
+                title: "Haunted Mansion Mystery",
+                description: "Isang ghost hunting game na may haunted locations at supernatural challenges.",
+                image: "https://picsum.photos/seed/sekai43/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/9465a186-f200-4032-af04-153f9fb86ed5?fromPage=share&orientation=auto&deep_link_value=g3_game_9465a186-f200-4032-af04-153f9fb86ed5_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPeqSxleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 44,
+                title: "Deep Sea Explorer",
+                description: "Isang submarine exploration game na may deep sea creatures at underwater mysteries.",
+                image: "https://picsum.photos/seed/sekai44/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/71c22671-eebe-4829-a625-83b63cc2b662?fromPage=share&orientation=auto&deep_link_value=g3_game_71c22671-eebe-4829-a625-83b63cc2b662_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODU5MzYyM30.vHNnKF71p6mm0a9nDYSrTHjcjPSJa6g-4I1RSb4mZu8&expiresAt=1768593623&fbclid=IwY2xjawPeqVJleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA"
+            },
+            {
+                id: 45,
+                title: "Volcano Island Adventure",
+                description: "Isang volcanic island exploration game na may lava challenges at treasure discovery.",
+                image: "https://picsum.photos/seed/sekai45/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/f4b9b4da-2fae-4055-b217-8a33132cf508?fromPage=share&orientation=auto&deep_link_value=g3_game_f4b9b4da-2fae-4055-b217-8a33132cf508_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODYwNjYzNn0.xkd9SKy2Bmc7ymzsjqRpmClx-TYy-nVjXJhwtm6X-EI&expiresAt=1768606636&fbclid=IwY2xjawPeqXRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkWhz2dnAw9PnOfJI0EJDRupUeJqCWCq6FeMhdqVMS-Efk3bh65usdNnPBM-_aem_UbMUe4EDOPeJZSKSe2VOag"
+            },
+            {
+                id: 46,
+                title: "Cyberpunk City Runner",
+                description: "Isang futuristic parkour game na may cyberpunk setting at rooftop challenges.",
+                image: "https://picsum.photos/seed/sekai46/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/ab4acf2a-2d7d-4887-9ae6-f8b1ee98b84d?fromPage=share&orientation=auto&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODYwNjYzNn0.xkd9SKy2Bmc7ymzsjqRpmClx-TYy-nVjXJhwtm6X-EI&expiresAt=1768606636&fbclid=IwY2xjawPeqe1leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 47,
+                title: "Mystic Forest Quest",
+                description: "Isang enchanted forest adventure game na may magical creatures at nature puzzles.",
+                image: "https://picsum.photos/seed/sekai47/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/007c8121-b73b-454e-9cfe-f7b2138bff74?fromPage=share&orientation=auto&deep_link_value=g3_game_007c8121-b73b-454e-9cfe-f7b2138bff74_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODYwNjYzNn0.xkd9SKy2Bmc7ymzsjqRpmClx-TYy-nVjXJhwtm6X-EI&expiresAt=1768606636&fbclid=IwY2xjawPeqdlleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 48,
+                title: "Space Mining Colony",
+                description: "Isang asteroid mining game na may resource extraction at space colony management.",
+                image: "https://picsum.photos/seed/sekai48/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/7d9f93f8-b8cb-4af1-bd04-6241c6cafffd?fromPage=share&orientation=auto&deep_link_value=g3_game_7d9f93f8-b8cb-4af1-bd04-6241c6cafffd_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODYwNjYzNn0.xkd9SKy2Bmc7ymzsjqRpmClx-TYy-nVjXJhwtm6X-EI&expiresAt=1768606636&fbclid=IwY2xjawPeqcFleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 49,
+                title: "Sky Island Adventure",
+                description: "Isang floating island exploration game na with aerial challenges at cloud mysteries.",
+                image: "https://picsum.photos/seed/sekai49/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/c2fc75fd-b6d0-48d1-9da5-1f67324504ff?fromPage=share&orientation=auto&deep_link_value=g3_game_c2fc75fd-b6d0-48d1-9da5-1f67324504ff_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODYwNjYzNn0.xkd9SKy2Bmc7ymzsjqRpmClx-TYy-nVjXJhwtm6X-EI&expiresAt=1768606636&fbclid=IwY2xjawPeqbRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 50,
+                title: "Crystal Cave Explorer",
+                description: "Isang crystal cave exploration game na with gem collection at underground mysteries.",
+                image: "https://picsum.photos/seed/sekai50/100/100.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/d99fab15-622d-4d0f-ab1f-619bdab79d78?fromPage=share&orientation=auto&deep_link_value=g3_game_d99fab15-622d-4d0f-ab1f-619bdab79d78_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2ODYwNjYzNn0.xkd9SKy2Bmc7ymzsjqRpmClx-TYy-nVjXJhwtm6X-EI&expiresAt=1768606636&fbclid=IwY2xjawPeqhlleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA"
+            }
+        ];
+        
+        // Variables for pagination
+        let currentPage = 1;
+        const gamesPerPage = 10;
+        let filteredGames = [...games];
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+            setupEventListeners();
+        });
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                filteredGames = games.filter(game => 
+                    game.title.toLowerCase().includes(searchTerm) || 
+                    game.description.toLowerCase().includes(searchTerm)
+                );
+                currentPage = 1;
+                renderTable();
+            });
+        }
+        
+        // Render the game table
+        function renderTable() {
+            const tableBody = document.getElementById('gameTableBody');
+            const startIndex = (currentPage - 1) * gamesPerPage;
+            const endIndex = startIndex + gamesPerPage;
+            const gamesToDisplay = filteredGames.slice(startIndex, endIndex);
+            
+            tableBody.innerHTML = '';
+            
+            gamesToDisplay.forEach(game => {
+                const row = document.createElement('tr');
+                
+                // Create game image cell
+                const imageCell = document.createElement('td');
+                const gameImage = document.createElement('img');
+                gameImage.src = game.image;
+                gameImage.alt = game.title;
+                gameImage.className = 'game-image glow-animation';
+                imageCell.appendChild(gameImage);
+                
+                // Create title cell
+                const titleCell = document.createElement('td');
+                const gameTitle = document.createElement('div');
+                gameTitle.className = 'game-title';
+                gameTitle.textContent = game.title;
+                gameTitle.dataset.speech = game.title;
+                titleCell.appendChild(gameTitle);
+                
+                // Create description cell
+                const descCell = document.createElement('td');
+                const gameDesc = document.createElement('div');
+                gameDesc.className = 'game-description';
+                gameDesc.textContent = game.description;
+                descCell.appendChild(gameDesc);
+                
+                // Create options cell
+                const optionsCell = document.createElement('td');
+                
+                // Female voice button
+                const femaleVoiceBtn = document.createElement('button');
+                femaleVoiceBtn.className = 'voice-button';
+                femaleVoiceBtn.textContent = 'Boses Babae';
+                femaleVoiceBtn.dataset.gameId = game.id;
+                femaleVoiceBtn.dataset.voiceType = 'female';
+                
+                // Male voice button
+                const maleVoiceBtn = document.createElement('button');
+                maleVoiceBtn.className = 'voice-button male';
+                maleVoiceBtn.textContent = 'Boses Lalake';
+                maleVoiceBtn.dataset.gameId = game.id;
+                maleVoiceBtn.dataset.voiceType = 'male';
+                
+                // Game link
+                const gameLink = document.createElement('a');
+                gameLink.href = game.link;
+                gameLink.className = 'game-link';
+                gameLink.textContent = 'Buksan ang Laro';
+                gameLink.target = '_blank';
+                gameLink.dataset.gameId = game.id;
+                gameLink.dataset.gameTitle = game.title;
+                
+                optionsCell.appendChild(femaleVoiceBtn);
+                optionsCell.appendChild(maleVoiceBtn);
+                optionsCell.appendChild(gameLink);
+                
+                // Add all cells to the row
+                row.appendChild(imageCell);
+                row.appendChild(titleCell);
+                row.appendChild(descCell);
+                row.appendChild(optionsCell);
+                
+                // Add the row to the table body
+                tableBody.appendChild(row);
+            });
+            
+            // Add event listeners for voice buttons and game links
+            document.querySelectorAll('.voice-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = parseInt(this.dataset.gameId);
+                    const voiceType = this.dataset.voiceType;
+                    const game = games.find(g => g.id === gameId);
+                    speakText(game.title + '. ' + game.description, voiceType);
+                });
+            });
+            
+            document.querySelectorAll('.game-title').forEach(title => {
+                title.addEventListener('click', function() {
+                    const text = this.dataset.speech;
+                    speakText(text, 'female');
+                });
+            });
+            
+            document.querySelectorAll('.game-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const gameTitle = this.dataset.gameTitle;
+                    const gameLink = this.href;
+                    
+                    // Speak the title before opening the link
+                    speakText('Bubuksan ang ' + gameTitle + ' sa bagong tab', 'female', () => {
+                        window.open(gameLink, '_blank');
+                    });
+                });
+            });
+            
+            // Render pagination
+            renderPagination();
+        }
+        
+        // Render pagination buttons
+        function renderPagination() {
+            const paginationDiv = document.getElementById('pagination');
+            paginationDiv.innerHTML = '';
+            
+            const totalPages = Math.ceil(filteredGames.length / gamesPerPage);
+            
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.textContent = 'Nakaraan';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                }
+            });
+            paginationDiv.appendChild(prevBtn);
+            
+            // Page number buttons
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.textContent = i;
+                pageBtn.className = i === currentPage ? 'active' : '';
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderTable();
+                });
+                paginationDiv.appendChild(pageBtn);
+            }
+            
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.textContent = 'Susunod';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderTable();
+                }
+            });
+            paginationDiv.appendChild(nextBtn);
+        }
+        
+        // Text-to-speech function
+        function speakText(text, voiceType, callback) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to Filipino
+            utterance.lang = 'fil-PH';
+            
+            // Set voice type
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Try to find a Filipino voice, otherwise use default
+            const filipinoVoice = voices.find(voice => voice.lang.includes('fil') || voice.lang.includes('tl'));
+            
+            if (filipinoVoice) {
+                utterance.voice = filipinoVoice;
+            } else {
+                // If no Filipino voice is available, try to find an English voice
+                const englishVoice = voices.find(voice => voice.lang.includes('en'));
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+            }
+            
+            // Adjust voice parameters based on gender
+            if (voiceType === 'male') {
+                utterance.pitch = 0.8;
+                utterance.rate = 0.9;
+            } else {
+                utterance.pitch = 1.2;
+                utterance.rate = 1.0;
+            }
+            
+            // Set callback if provided
+            if (callback) {
+                utterance.onend = callback;
+            }
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Load voices when they're ready
+        window.speechSynthesis.onvoiceschanged = function() {
+            // Voices are loaded and ready to use
+        };
+    </script>
+</body>
+</html>
